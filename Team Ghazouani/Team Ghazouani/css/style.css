@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg-deep: #070709;
+  --bg-dark: #0d0d12;
+  --bg-card: #121218;
+  --bg-card-hover: #191922;
+  --red-primary: #e50914;
+  --red-hover: #ff1f2d;
+  --red-dark: #99060e;
+  --red-glow: rgba(229, 9, 20, 0.35);
+  --gold-accent: #d4af37;
+  --gold-glow: rgba(212, 175, 55, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(229, 9, 20, 0.4);
+  --font-title: 'Bebas Neue', sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  line-height: 1.55;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #09090d;
+}
+::-webkit-scrollbar-thumb {
+  background: #252530;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red-primary);
+}
+
+/* Typographie */
+.font-title {
+  font-family: var(--font-title);
+  letter-spacing: 1.2px;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Effets Néon & Lueur */
+.glow-red {
+  box-shadow: 0 0 20px var(--red-glow);
+}
+
+.glow-red-text {
+  text-shadow: 0 0 14px rgba(229, 9, 20, 0.55);
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #ffffff 15%, #fca5a5 45%, #e50914 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fef08a 0%, #d4af37 60%, #996515 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Arrière-plans & Mesh */
+.bg-radial-hero {
+  background: radial-gradient(circle at 70% 30%, rgba(229, 9, 20, 0.16) 0%, rgba(13, 13, 18, 0.95) 60%, #070709 100%);
+}
+
+.bg-pattern-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Cartes Glassmorphism */
+.glass-card {
+  background: rgba(18, 18, 24, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.8), 0 0 18px var(--red-glow);
+}
+
+/* Traitement & Filtre Photos Pro */
+.combat-photo {
+  filter: contrast(108%) brightness(96%) saturate(104%);
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.combat-photo-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.combat-photo-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 7, 9, 0.88) 0%, rgba(7, 7, 9, 0.15) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.combat-photo-container:hover .combat-photo {
+  transform: scale(1.05);
+  filter: contrast(112%) brightness(100%) saturate(112%);
+}
+
+/* Animation Radar WhatsApp */
+@keyframes radar-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-radar {
+  animation: radar-pulse 2s infinite;
+}
+
+/* Badges */
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.3);
+  color: #ff4d58;
+}
+
+/* Boutons de Tailles */
+.size-btn {
+  transition: all 0.2s ease;
+}
+.size-btn.active {
+  background-color: var(--red-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--red-primary) !important;
+  box-shadow: 0 0 12px var(--red-glow);
+}
+
+/* Modale */
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Optimisation Mobile Spécifique */
+@media (max-width: 768px) {
+  .hero-coach-img-box {
+    max-height: 380px !important;
+  }
+  .gallery-card-img {
+    height: 220px !important;
+  }
+}
